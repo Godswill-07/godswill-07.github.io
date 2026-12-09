@@ -56,7 +56,7 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p{font-size:18px;line-height:1.6;max-width:540px;margin-bottom:36px}
 .hero .copy{flex:999 1 440px;min-width:0}
-.hero .pic{flex:1 1 260px;max-width:340px;min-width:220px}
+.hero .pic{flex:1 1 300px;max-width:480px;min-width:260px}
 .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;border:1px solid var(--line);border-radius:2px;background:var(--navy)}
 .row{display:flex;flex-wrap:wrap;gap:14px}
 .hero-line{opacity:0;animation:up .9s cubic-bezier(.22,.61,.36,1) forwards}
@@ -76,7 +76,7 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
  
 /* about */
 .about .wrap{display:flex;flex-wrap:wrap;gap:64px}
-.about .pic{flex:1 1 240px;max-width:300px;min-width:200px}
+.about .pic{flex:1 1 280px;max-width:420px;min-width:240px}
 .about .pic img{border-color:#E4DECE}
 .about .txt{flex:999 1 400px;min-width:0}
 .about h2{margin-bottom:26px}
@@ -115,6 +115,8 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
 .proj p{font-size:16px;line-height:1.7;margin-bottom:12px;max-width:680px}
 .proj .stack{font:12px ui-monospace,Menlo,monospace;color:#6F7E95;margin:16px 0 20px}
 .proj .links{display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:700;font-size:14px;color:var(--accent)}
+.embed{margin-top:26px;width:100%;max-width:760px;aspect-ratio:16/9;min-height:280px;background:var(--navy);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.embed iframe{display:block;width:100%;height:100%;min-height:280px;border:0}
 .proj img{margin-top:24px;border:1px solid var(--line);border-radius:2px;max-width:640px;width:100%}
  
 /* steps */
@@ -148,6 +150,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 .hero .wrap{padding-top:48px;padding-bottom:64px}
 .job .when,.proj .tag{flex-basis:100%}
 .cta{padding:80px 0}
+.embed{aspect-ratio:4/3}
 }
 @media(prefers-reduced-motion:reduce){
 .track{animation:none}.hero-line{animation:none;opacity:1}.js .reveal{opacity:1;transform:none}
@@ -284,6 +287,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
           <a class="nl" href="https://app.powerbi.com/view?r=eyJrIjoiNGMzZmQ0OTEtMDY4My00NjBiLTljYTMtNzQzMmNjOGRlYTg5IiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9" target="_blank" rel="noopener">Open dashboard ↗</a>
           <a class="nl" href="https://medium.com/@godswilldouglas117/from-messy-excel-to-a-story-managers-can-act-on-45f327e13635" target="_blank" rel="noopener">Read the case study ↗</a>
         </div>
+        <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiNGMzZmQ0OTEtMDY4My00NjBiLTljYTMtNzQzMmNjOGRlYTg5IiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9" aria-label="Interactive Power BI dashboard"></div>
       </div>
     </article>
  
@@ -295,6 +299,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
         <p>Caught Excel turning age bands like "10-14" into dates and rebuilt them. Viral suppression rose from about 72% in 2017 to about 96%, while children aged 1–14 suppressed worse than adults.</p>
         <div class="stack">POWER BI · DATA CLEANING · PEPFAR MER DATA</div>
         <div class="links"><a class="nl" href="https://app.powerbi.com/view?r=eyJrIjoiN2VkNGZjOGUtN2Q5Ni00ZTNkLTlhZTgtMzdhZGY4NDI5YjUzIiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9" target="_blank" rel="noopener">Open dashboard ↗</a></div>
+        <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiN2VkNGZjOGUtN2Q5Ni00ZTNkLTlhZTgtMzdhZGY4NDI5YjUzIiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9" aria-label="Interactive Power BI dashboard"></div>
       </div>
     </article>
  
@@ -369,6 +374,12 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 (function(){
   var t=document.getElementById('track');
   if(t) t.innerHTML+=t.innerHTML;
+  function load(el){ if(el.firstChild) return; var fr=document.createElement('iframe'); fr.src=el.getAttribute('data-src'); fr.title='Interactive Power BI dashboard'; fr.allowFullscreen=true; fr.loading='lazy'; el.appendChild(fr); }
+  var embeds=document.querySelectorAll('.embed');
+  if('IntersectionObserver' in window){
+    var eo=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ load(e.target); eo.unobserve(e.target); } }); },{rootMargin:'400px 0px'});
+    embeds.forEach(function(el){ eo.observe(el); });
+  } else { embeds.forEach(load); }
   if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
