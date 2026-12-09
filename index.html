@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500}
 h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
 .dark h2,.mid h2,.dark h3,.mid h3{color:#F3F6FA}
 .head{margin-bottom:56px}
- 
+
 /* buttons and links */
 .btn{display:inline-block;font-weight:700;font-size:15px;padding:15px 28px;border-radius:2px;transition:transform .25s}
 .btn:hover{transform:translateY(-2px)}
@@ -40,14 +40,14 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
 .nl::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:currentColor;transition:right .3s}
 .nl:hover::after{right:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
- 
+
 /* nav */
 .top{position:sticky;top:0;z-index:50;background:rgba(8,19,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
 .brand{font-family:var(--serif);font-size:22px;color:#F3F6FA;white-space:nowrap}
 .top nav{display:flex;align-items:center;gap:28px}
 .top nav a:not(.btn){font-size:14px;font-weight:600;color:#C8D1DE;white-space:nowrap}
- 
+
 /* hero */
 .hero .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:72px;padding-bottom:96px}
 .badge{display:inline-flex;align-items:center;gap:10px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);padding:7px 16px;border-radius:999px;margin-bottom:32px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -61,19 +61,19 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
 .row{display:flex;flex-wrap:wrap;gap:14px}
 .hero-line{opacity:0;animation:up .9s cubic-bezier(.22,.61,.36,1) forwards}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
- 
+
 /* quote */
 .quote{padding:88px 0}
 .quote p.q{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.5;color:#F3F6FA;max-width:900px;margin-bottom:20px}
 .quote p.s{font-size:15px;line-height:1.7;color:#8392A8;max-width:640px}
- 
+
 /* numbers */
 .nums{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:68px 0}
 .grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
 .num{text-align:center}
 .num b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;color:var(--accent);line-height:1}
 .num span{display:block;margin-top:10px;font-size:14px}
- 
+
 /* about */
 .about .wrap{display:flex;flex-wrap:wrap;gap:64px}
 .about .pic{flex:1 1 280px;max-width:420px;min-width:240px}
@@ -83,7 +83,7 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
 .about p{font-size:17px;line-height:1.75;color:#3E4654;margin-bottom:18px}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .chip{font-size:13px;font-weight:600;color:#5B4E35;background:#EFE6CF;padding:8px 16px;border-radius:2px}
- 
+
 /* timeline */
 .job{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px 0;border-top:1px solid var(--line)}
 .job:last-child{border-bottom:1px solid var(--line)}
@@ -92,21 +92,21 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
 .job .what{flex:1 1 320px;min-width:0;line-height:1.6;color:#C8D1DE}
 .job h3{font-size:20px;margin-bottom:8px}
 .job ul{margin:0;padding-left:18px}
- 
+
 /* marquee */
 .tools{padding:60px 0;overflow:hidden}
 .tools .eyebrow{text-align:center;color:#6F7E95!important}
 .track{display:flex;width:max-content;animation:scroll 34s linear infinite}
 .track span{font-family:var(--serif);font-size:22px;color:#C8D1DE;white-space:nowrap;padding-right:56px}
 @keyframes scroll{to{transform:translateX(-50%)}}
- 
+
 /* cards */
 .card{background:#fff;border:1px solid #E4DECE;border-radius:2px;padding:36px 30px;transition:transform .3s}
 .card:hover{transform:translateY(-4px)}
 .card svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.6;margin-bottom:20px}
 .card h3{font-size:21px;margin-bottom:12px;color:var(--ink)}
 .card p{font-size:15px;line-height:1.7;color:#5B6473}
- 
+
 /* projects */
 .proj{display:flex;flex-wrap:wrap;gap:40px;padding:48px 0;border-top:1px solid var(--line);align-items:flex-start}
 .proj .tag{flex:0 0 200px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);line-height:1.6}
@@ -118,13 +118,13 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;max-width:640px}
 .embed{margin-top:26px;width:100%;max-width:760px;aspect-ratio:16/9;min-height:280px;background:var(--navy);border:1px solid var(--line);border-radius:2px;overflow:hidden}
 .embed iframe{display:block;width:100%;height:100%;min-height:280px;border:0}
 .proj img{margin-top:24px;border:1px solid var(--line);border-radius:2px;max-width:640px;width:100%}
- 
+
 /* steps */
 .steps{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
 .step b{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(52,211,153,.4);border-radius:50%;font-family:var(--serif);font-weight:400;color:var(--accent);margin-bottom:16px}
 .step h4{font-size:17px;color:#F3F6FA;margin-bottom:8px}
 .step p{font-size:14px;line-height:1.6;color:#A9B6C9}
- 
+
 /* contact and footer */
 .cta{text-align:center;padding:120px 0}
 .cta h2{margin:0 auto 18px;font-size:clamp(30px,4vw,44px)}
@@ -136,12 +136,12 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 .fname{font-family:var(--serif);font-weight:500;font-size:clamp(30px,7vw,96px);color:#F3F6FA;letter-spacing:-.01em;margin-bottom:32px;overflow-wrap:anywhere}
 .fname span{color:var(--accent)}
 .fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:#5B6B82}
- 
+
 /* reveal: content stays visible unless JS marks the page ready */
 .reveal{transition:opacity .7s,transform .7s}
 .js .reveal{opacity:0;transform:translateY(22px)}
 .js .reveal.on{opacity:1;transform:none}
- 
+
 @media(max-width:760px){
 .sec{padding:72px 0}
 .top .wrap{flex-wrap:wrap;gap:10px}
@@ -158,7 +158,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 </style>
 </head>
 <body>
- 
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">Godswill&nbsp;Douglas</a>
@@ -172,7 +172,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     </nav>
   </div>
 </header>
- 
+
 <main>
 <section class="hero dark" id="top">
   <div class="wrap">
@@ -188,14 +188,14 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     <div class="pic hero-line" style="animation-delay:.3s"><img src="Mypic.png" alt="Godswill Douglas" width="560" height="700" onerror="this.parentNode.remove()"></div>
   </div>
 </section>
- 
+
 <section class="quote mid">
   <div class="wrap reveal">
     <p class="q">"Most companies don't have a data shortage. They have scattered spreadsheets nobody trusts. I turn those into one clean source and a dashboard people open every day."</p>
     <p class="s">Telecoms, public health, fintech and education: the same method each time. Clean it, model it, check it, then explain it.</p>
   </div>
 </section>
- 
+
 <section class="nums dark">
   <div class="wrap">
     <div class="grid">
@@ -206,7 +206,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     </div>
   </div>
 </section>
- 
+
 <section class="about light sec" id="about">
   <div class="wrap">
     <div class="pic"><img src="Mypic.png" alt="Godswill Douglas" loading="lazy" width="560" height="700" onerror="this.parentNode.remove()"></div>
@@ -219,7 +219,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     </div>
   </div>
 </section>
- 
+
 <section class="mid sec" id="experience">
   <div class="wrap">
     <div class="head reveal"><div class="eyebrow">Experience</div><h2>From industrial sites to dashboards and the classroom.</h2></div>
@@ -241,14 +241,14 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     </div>
   </div>
 </section>
- 
+
 <section class="tools dark" aria-label="Tools">
   <div class="wrap"><div class="eyebrow">Tools I work with</div></div>
   <div class="track" id="track">
     <span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span><span>SQL Server</span><span>PostgreSQL</span><span>Python</span><span>Supabase</span><span>Microsoft Fabric</span><span>Snowflake</span>
   </div>
 </section>
- 
+
 <section class="light sec" id="expertise">
   <div class="wrap">
     <div class="head reveal"><div class="eyebrow">Expertise</div><h2>Three skills that turn raw data into decisions.</h2></div>
@@ -271,11 +271,11 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     </div>
   </div>
 </section>
- 
+
 <section class="dark sec" id="projects">
   <div class="wrap">
     <div class="head reveal"><div class="eyebrow">Projects</div><h2>Real datasets, real questions, working dashboards.</h2></div>
- 
+
     <article class="proj reveal">
       <div class="tag">Telecommunications<br>Power BI · DAX · Power Query</div>
       <div class="body">
@@ -290,7 +290,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
         <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiNGMzZmQ0OTEtMDY4My00NjBiLTljYTMtNzQzMmNjOGRlYTg5IiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9" aria-label="Interactive Power BI dashboard"></div>
       </div>
     </article>
- 
+
     <article class="proj reveal">
       <div class="tag">Public Health<br>Power BI · PEPFAR MER</div>
       <div class="body">
@@ -302,7 +302,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
         <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiN2VkNGZjOGUtN2Q5Ni00ZTNkLTlhZTgtMzdhZGY4NDI5YjUzIiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9" aria-label="Interactive Power BI dashboard"></div>
       </div>
     </article>
- 
+
     <article class="proj reveal">
       <div class="tag">EdTech Automation<br>May – Jul 2026</div>
       <div class="body">
@@ -313,7 +313,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
         <img src="myupdated_dashboard.png" alt="Spella Hub Master Intelligence Dashboard" loading="lazy" onerror="this.style.display='none'">
       </div>
     </article>
- 
+
     <article class="proj reveal" style="border-bottom:1px solid var(--line)">
       <div class="tag">Fintech Analytics<br>SQL Server</div>
       <div class="body">
@@ -328,7 +328,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     </article>
   </div>
 </section>
- 
+
 <section class="light sec" id="research">
   <div class="wrap">
     <div class="head reveal"><div class="eyebrow">Research</div><h2>Published engineering research.</h2></div>
@@ -340,7 +340,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     </div>
   </div>
 </section>
- 
+
 <section class="mid sec">
   <div class="wrap">
     <div class="head reveal"><div class="eyebrow">How I Work</div><h2>The same four steps on every dataset.</h2></div>
@@ -352,7 +352,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     </div>
   </div>
 </section>
- 
+
 <section class="light cta" id="contact">
   <div class="wrap">
     <h2 class="reveal">Let's talk about your data.</h2>
@@ -362,14 +362,14 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
   </div>
 </section>
 </main>
- 
+
 <footer class="dark">
   <div class="wrap">
     <div class="fname">Godswill Douglas<span>.</span></div>
     <div class="fbar"><span>Data Analyst · Power BI Developer · SQL</span><span>Built by Godswill Ndukachukwu Douglas, 2026</span></div>
   </div>
 </footer>
- 
+
 <script>
 (function(){
   var t=document.getElementById('track');
@@ -390,4 +390,3 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 </script>
 </body>
 </html>
- 
