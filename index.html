@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,246 +12,591 @@
     <meta property="og:title" content="Godswill Douglas | Data Analyst & Power BI Developer">
     <meta property="og:description" content="Turning complex data into clear, actionable business insights through Excel, Power Query, SQL, Python and Power BI.">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0">
-
     <title>Godswill Douglas | Data Analyst Portfolio</title>
 
     <style>
         :root {
             --navy: #0a1128;
-            --navy-2: #111c3a;
+            --panel: #111c3a;
             --line: #22335e;
-            --accent: #38bdf8;
-            --accent-2: #818cf8;
+            --blue: #38bdf8;
+            --purple: #818cf8;
             --text: #a9b8d6;
-            --heading: #f1f5ff;
+            --white: #f1f5ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
         }
 
         body {
+            margin: 0;
+            padding: 0 6vw 48px;
             background-color: var(--navy);
             color: var(--text);
-            font-family: 'Inter', 'Segoe UI', sans-serif;
+            font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
 
             background-image:
-                radial-gradient(900px 500px at 85% -5%, rgba(56,189,248,0.14), transparent 60%),
-                radial-gradient(700px 500px at -5% 35%, rgba(129,140,248,0.10), transparent 60%);
-
-            background-attachment: fixed;
+                radial-gradient(
+                    900px 500px at 85% -5%,
+                    rgba(56,189,248,0.12),
+                    transparent 60%
+                ),
+                radial-gradient(
+                    700px 500px at -5% 35%,
+                    rgba(129,140,248,0.08),
+                    transparent 60%
+                );
         }
 
-        .accent-color {
-            color: var(--accent);
+        a {
+            color: var(--blue);
+            text-decoration: none;
         }
 
-        .hero-text {
-            color: var(--heading);
+        a:hover {
+            text-decoration: underline;
         }
 
-        .gradient-text {
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+
+            padding: 16px 0;
+
+            background: rgba(10,17,40,0.97);
+            border-bottom: 1px solid rgba(34,51,94,0.8);
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+
+        .brand span {
+            color: var(--white);
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .desktop-nav a,
+        .mobile-nav a {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+
+        .menu-button {
+            display: none;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--blue);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 20px;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: #0a1128;
+            border: 1px solid var(--line);
+            border-top: 0;
+        }
+
+        .mobile-nav.open {
+            display: grid;
+            gap: 16px;
+        }
+
+        /* BUTTONS */
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 11px 18px;
+
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 750;
+
+            border: 1px solid var(--blue);
+            text-decoration: none;
+        }
+
+        .button.primary {
+            background: var(--blue);
+            color: var(--navy);
+        }
+
+        .button.secondary {
+            color: var(--blue);
+            background: transparent;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 72px 0;
+        }
+
+        .eyebrow,
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            color: var(--blue);
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 76px);
+            line-height: 1.08;
+            color: var(--white);
+            margin: 14px 0;
+        }
+
+        h2 {
+            font-size: clamp(25px, 3vw, 32px);
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 24px;
+            line-height: 1.25;
+            color: var(--white);
+            margin: 8px 0 16px;
+        }
+
+        h4 {
+            color: var(--white);
+            margin: 8px 0;
+        }
+
+        .role {
+            font-size: clamp(20px, 3vw, 30px);
+            color: var(--blue);
+            font-weight: 700;
+            margin: 8px 0 18px;
+        }
+
+        .hero-statement {
+            font-size: clamp(25px, 4vw, 46px);
+            line-height: 1.2;
+            color: #7b8db3;
+            max-width: 900px;
+            margin: 0 0 20px;
+        }
+
+        .gradient {
+            background: linear-gradient(90deg, var(--blue), var(--purple));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
-        .glass-card {
-            background: rgba(17,28,58,0.75);
-            backdrop-filter: blur(6px);
-            border-radius: 16px;
-            transition: all 0.3s ease;
+        .hero-copy {
+            max-width: 700px;
+            margin-bottom: 28px;
+        }
+
+        .actions,
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 68px 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 32px;
+        }
+
+        .section-title .num {
+            color: var(--blue);
+            font: 20px ui-monospace, monospace;
+        }
+
+        .grid {
+            display: grid;
+            gap: 26px;
+        }
+
+        .about-grid {
+            grid-template-columns: 2fr 1fr;
+            align-items: start;
+        }
+
+        .cards {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .panel {
+            background: rgba(17,28,58,.82);
             border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 22px;
         }
 
-        .glass-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-            box-shadow: 0 12px 30px -12px rgba(56,189,248,0.35);
+        .achievement {
+            border-left: 4px solid var(--blue);
+            margin: 22px 0;
         }
 
-        .nav-link {
-            transition: color .2s ease;
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            padding: 0;
+            list-style: none;
+            font: 13px ui-monospace, monospace;
         }
 
-        .nav-link:hover {
-            color: var(--accent);
-        }
+        /* PROFILE IMAGE */
 
-        .section-header::after {
-            content: "";
+        .profile {
+            width: 100%;
+            max-width: 280px;
             display: block;
-            flex: 1;
-            max-width: 220px;
-            height: 1px;
-            background: linear-gradient(90deg, var(--line), transparent);
-            margin-left: 20px;
+            margin: auto;
+            border-radius: 12px;
+            border: 2px solid var(--blue);
+            object-fit: cover;
+        }
+
+        /* PROJECTS */
+
+        .project {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 28px;
+            align-items: center;
+            margin: 0 0 90px;
+        }
+
+        .project-copy {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .project-copy ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .project-copy li {
+            margin: 0 0 12px;
+        }
+
+        .tags {
+            gap: 8px;
+            margin: 18px 0 22px;
         }
 
         .tag {
-            background: rgba(56,189,248,0.10);
-            border: 1px solid rgba(56,189,248,0.25);
+            font: 10px ui-monospace, monospace;
             color: #bfe9ff;
+            background: rgba(56,189,248,.1);
+            border: 1px solid rgba(56,189,248,.25);
+            border-radius: 20px;
+            padding: 5px 9px;
         }
 
-        .sub-header {
-            letter-spacing: .02em;
-        }
+        /* LAZY POWER BI EMBEDS */
 
-        .embed-frame {
-            position: relative;
-            width: 100%;
+        .embed-box {
+            min-height: 300px;
             aspect-ratio: 16 / 9;
-            min-height: 260px;
-            background: #111c3a;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+
+            padding: 24px;
+            overflow: hidden;
         }
 
-        .embed-frame iframe {
-            position: absolute;
-            inset: 0;
+        .embed-box iframe {
+            display: block;
             width: 100%;
             height: 100%;
+            min-height: 300px;
             border: 0;
         }
 
-        .mobile-menu-panel {
-            background: rgba(10,17,40,.97);
-            backdrop-filter: blur(12px);
+        .embed-box.loaded {
+            display: block;
+            padding: 0;
         }
 
-        a:focus-visible,
-        button:focus-visible {
-            outline: 2px solid var(--accent);
+        .embed-box p {
+            margin: 8px 0 18px;
+            font-size: 14px;
+        }
+
+        .project-image {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+        }
+
+        /* EXPERIENCE */
+
+        .experience-list {
+            max-width: 850px;
+            display: grid;
+            gap: 32px;
+        }
+
+        .job {
+            padding-left: 22px;
+            border-left: 2px solid var(--line);
+        }
+
+        .muted {
+            color: #7b8db3;
+        }
+
+        .small {
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 45px 0 10px;
+            border-top: 1px solid var(--line);
+            font: 11px ui-monospace, monospace;
+            color: #7182a6;
+        }
+
+        /* ACCESSIBILITY */
+
+        :focus-visible {
+            outline: 2px solid var(--blue);
             outline-offset: 4px;
         }
 
-        @media (max-width: 640px) {
+        /* TABLET */
+
+        @media (max-width: 850px) {
+
             body {
-                background-attachment: scroll;
+                padding-left: 5vw;
+                padding-right: 5vw;
             }
 
-            .section-header::after {
-                max-width: 80px;
-                margin-left: 12px;
+            .desktop-nav {
+                display: none;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .about-grid,
+            .project {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .project {
+                margin-bottom: 64px;
+            }
+
+            .project-visual {
+                order: 2;
+            }
+
+            .project-info {
+                order: 1;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 520px) {
+
+            body {
+                font-size: 15px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 76px 0 54px;
+            }
+
+            section {
+                padding: 52px 0;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .skill-list {
+                grid-template-columns: 1fr;
+            }
+
+            .actions .button {
+                width: 100%;
+            }
+
+            .embed-box {
+                min-height: 240px;
+                aspect-ratio: 4 / 3;
+            }
+
+            .embed-box iframe {
+                min-height: 260px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
             *,
             *::before,
             *::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-                animation-duration: .01ms !important;
+                transition: none !important;
+                animation: none !important;
             }
         }
 
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--navy);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--line);
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent);
-        }
     </style>
 </head>
 
-<body class="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 pb-16 sm:pb-20">
+<body>
+
+<div class="container">
 
     <!-- NAVIGATION -->
-    <header class="relative flex justify-between items-center gap-4 py-4 sm:py-6 sticky top-0 bg-[#0a1128]/90 backdrop-blur-md z-50 border-b border-[#22335e]/60">
 
-        <a href="#top"
-           class="text-2xl font-bold accent-color shrink-0"
-           aria-label="Godswill Douglas home">
+    <header class="topbar">
 
-            G . <span class="hero-text">D</span>
-
+        <a class="brand" href="#top" aria-label="Godswill Douglas home">
+            G . <span>D</span>
         </a>
 
-        <!-- DESKTOP NAVIGATION -->
-        <nav class="hidden lg:flex gap-5 xl:gap-7 items-center text-[11px] xl:text-xs uppercase tracking-widest font-mono"
-             aria-label="Main navigation">
+        <nav class="desktop-nav" aria-label="Main navigation">
 
-            <a href="#about" class="nav-link">01. About</a>
+            <a href="#about">01. About</a>
+            <a href="#skills">02. Expertise</a>
+            <a href="#work">03. Power BI</a>
+            <a href="#sql">04. SQL</a>
+            <a href="#experience">05. Experience</a>
 
-            <a href="#skills" class="nav-link">02. Expertise</a>
-
-            <a href="#work" class="nav-link">03. Power BI</a>
-
-            <a href="#sql" class="nav-link">04. SQL</a>
-
-            <a href="#experience" class="nav-link">05. Experience</a>
-
-            <a href="Godswill_Douglas_Data_Analyst_CV_Final.pdf"
-               class="border border-[#38bdf8] accent-color px-4 py-2 rounded hover:bg-[#38bdf8]/10 transition-all font-bold"
+            <a class="button secondary"
+               href="Godswill_Douglas_Data_Analyst_CV_Final.pdf"
                target="_blank"
                rel="noopener noreferrer">
 
                 Download CV
 
             </a>
+
         </nav>
 
-        <!-- MOBILE MENU BUTTON -->
-        <button id="mobile-menu-button"
-                type="button"
-                class="lg:hidden inline-flex items-center justify-center rounded border border-[#22335e] p-2 text-[#38bdf8] hover:bg-[#38bdf8]/10"
+        <button class="menu-button"
+                id="menuButton"
                 aria-label="Open navigation menu"
-                aria-controls="mobile-menu"
-                aria-expanded="false">
+                aria-expanded="false"
+                aria-controls="mobileNav">
 
-            <iconify-icon id="mobile-menu-icon"
-                          icon="solar:hamburger-menu-linear"
-                          width="24"
-                          height="24">
-            </iconify-icon>
+            ☰
 
         </button>
 
-        <!-- MOBILE NAVIGATION -->
-        <nav id="mobile-menu"
-             class="mobile-menu-panel hidden absolute left-0 right-0 top-full border-b border-[#22335e] px-5 py-5 shadow-xl lg:hidden"
+        <nav class="mobile-nav"
+             id="mobileNav"
              aria-label="Mobile navigation">
 
-            <div class="flex flex-col gap-4 text-xs uppercase tracking-widest font-mono">
+            <a href="#about">01. About</a>
+            <a href="#skills">02. Expertise</a>
+            <a href="#work">03. Power BI Projects</a>
+            <a href="#sql">04. SQL Projects</a>
+            <a href="#experience">05. Experience</a>
+            <a href="#publications">06. Research</a>
 
-                <a href="#about" class="nav-link mobile-menu-link">01. About</a>
+            <a class="button secondary"
+               href="Godswill_Douglas_Data_Analyst_CV_Final.pdf"
+               target="_blank"
+               rel="noopener noreferrer">
 
-                <a href="#skills" class="nav-link mobile-menu-link">02. Expertise</a>
+                Download CV
 
-                <a href="#work" class="nav-link mobile-menu-link">03. Power BI Projects</a>
+            </a>
 
-                <a href="#sql" class="nav-link mobile-menu-link">04. SQL Projects</a>
-
-                <a href="#experience" class="nav-link mobile-menu-link">05. Experience</a>
-
-                <a href="#publications" class="nav-link mobile-menu-link">06. Research</a>
-
-                <a href="Godswill_Douglas_Data_Analyst_CV_Final.pdf"
-                   class="border border-[#38bdf8] accent-color px-4 py-3 rounded text-center font-bold"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    Download CV
-
-                </a>
-
-            </div>
         </nav>
 
     </header>
@@ -259,151 +605,117 @@
     <main>
 
         <!-- HERO SECTION -->
-        <section id="top"
-                 class="min-h-[72vh] sm:min-h-[78vh] flex flex-col justify-center py-16 sm:py-20">
 
-            <p class="accent-color font-mono mb-4 tracking-widest uppercase text-xs sm:text-sm">
+        <section class="hero" id="top">
 
+            <p class="eyebrow">
                 Microsoft Certified Power BI Data Analyst (PL-300)
-
             </p>
 
-            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold hero-text mb-3">
+            <h1>Godswill Douglas.</h1>
 
-                Godswill Douglas.
-
-            </h1>
-
-            <p class="text-lg sm:text-2xl md:text-3xl font-semibold accent-color mb-5">
-
-                Data Analyst
-                <span class="text-[#7b8db3]">|</span>
-                Power BI Developer
-
+            <p class="role">
+                Data Analyst <span class="muted">|</span> Power BI Developer
             </p>
 
-            <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold text-[#7b8db3] mb-8 leading-tight max-w-4xl">
-
+            <h2 class="hero-statement">
                 Turning complex data into
-
-                <span class="gradient-text">
-
+                <span class="gradient">
                     clear, actionable business insights.
-
                 </span>
-
             </h2>
 
-            <p class="text-sm sm:text-base max-w-2xl leading-relaxed mb-9">
-
-                I prepare and analyse data, build reliable data models and interactive dashboards, and communicate findings that help stakeholders make better decisions.
-
+            <p class="hero-copy">
+                I prepare and analyse data, build reliable data models
+                and interactive dashboards, and communicate findings
+                that help stakeholders make better decisions.
             </p>
 
-            <div class="flex gap-3 sm:gap-5 flex-wrap items-center">
+            <div class="actions">
 
-                <a href="#work"
-                   class="bg-[#38bdf8] text-[#0a1128] px-6 sm:px-7 py-3 sm:py-4 rounded font-bold hover:bg-[#7dd3fc] transition-all">
-
+                <a class="button primary" href="#work">
                     Explore Projects
-
                 </a>
 
-                <a href="Godswill_Douglas_Data_Analyst_CV_Final.pdf"
+                <a class="button secondary"
+                   href="Godswill_Douglas_Data_Analyst_CV_Final.pdf"
                    target="_blank"
-                   rel="noopener noreferrer"
-                   class="border border-[#38bdf8] accent-color px-6 sm:px-7 py-3 sm:py-4 rounded font-bold hover:bg-[#38bdf8]/10 transition-all">
-
+                   rel="noopener noreferrer">
                     Download CV
-
                 </a>
 
-                <a href="mailto:godswilldouglas117@gmail.com"
-                   class="accent-color font-mono text-sm hover:underline">
-
+                <a href="mailto:godswilldouglas117@gmail.com">
                     Get in touch
-
                 </a>
 
                 <a href="https://www.linkedin.com/in/godswill-douglas-055680221"
                    target="_blank"
-                   rel="noopener noreferrer"
-                   class="accent-color font-mono text-sm hover:underline">
-
+                   rel="noopener noreferrer">
                     LinkedIn ↗
-
                 </a>
 
             </div>
+
         </section>
 
 
         <!-- ABOUT ME -->
-        <section id="about" class="py-16 sm:py-24">
 
-            <h2 class="text-2xl font-bold hero-text flex items-center mb-10 section-header">
+        <section id="about">
 
-                <span class="accent-color font-mono text-xl mr-2">01.</span>
-
-                About Me
-
+            <h2 class="section-title">
+                <span class="num">01.</span> About Me
             </h2>
 
-            <div class="grid md:grid-cols-3 gap-12 items-start">
+            <div class="grid about-grid">
 
-                <div class="md:col-span-2 text-[#a9b8d6] space-y-6">
+                <div>
 
-                    <p class="text-lg">
-
+                    <p style="font-size:19px;color:var(--white)">
                         I turn raw and fragmented data into
-
-                        <span class="hero-text font-bold">
+                        <strong>
                             reliable analysis, clear reporting and useful business insight.
-                        </span>
-
+                        </strong>
                     </p>
 
                     <p>
-
-                        I am a Data Analyst and Power BI Developer with a B.Eng. in
-
-                        <span class="accent-color">
-                            Electrical and Electronics Engineering
-                        </span>
-
-                        and Microsoft PL-300 certification. I work across the analytics process: preparing data with Excel and Power Query, querying and analysing it with SQL and Python, building data models and DAX measures, and presenting findings through interactive reports.
-
+                        I am a Data Analyst and Power BI Developer with
+                        a B.Eng. in
+                        <a href="#skills">Electrical and Electronics Engineering</a>
+                        and Microsoft PL-300 certification. I work across
+                        the analytics process: preparing data with Excel
+                        and Power Query, querying and analysing it with SQL
+                        and Python, building data models and DAX measures,
+                        and presenting findings through interactive reports.
                     </p>
 
                     <p>
-
-                        My engineering background gives me a strong foundation for analysing operational and infrastructure data. My projects apply that foundation across telecommunications, public health, fintech and education, with an emphasis on accurate analysis and practical recommendations.
-
+                        My engineering background gives me a strong
+                        foundation for analysing operational and
+                        infrastructure data. My projects apply that
+                        foundation across telecommunications, public
+                        health, fintech and education, with an emphasis
+                        on accurate analysis and practical recommendations.
                     </p>
 
-                    <!-- PROFESSIONAL ACHIEVEMENT -->
-                    <div class="glass-card p-6 border-l-4 border-[#38bdf8]">
+                    <!-- ACHIEVEMENT -->
 
-                        <p class="hero-text font-bold mb-2 uppercase tracking-tight">
+                    <div class="panel achievement">
 
-                            A Result I Delivered
+                        <h4>A Result I Delivered</h4>
 
+                        <p class="small">
+                            At Spella Hub, I improved internal administrative
+                            reporting by
+                            <strong style="color:var(--blue)">25%</strong>
+                            by delivering reports faster and eliminating
+                            manual reporting.
                         </p>
 
-                        <p class="text-sm">
-
-                            At Spella Hub, I improved internal administrative reporting by
-
-                            <span class="accent-color font-bold">25%</span>
-
-                            by delivering reports faster and eliminating manual reporting.
-
-                        </p>
-
-                        <a href="https://learn.microsoft.com/api/credentials/share/en-us/GodswillDouglas-7764/4815E74C545AF588?sharingId=94FF5E6A39EB51"
+                        <a class="small"
+                           href="https://learn.microsoft.com/api/credentials/share/en-us/GodswillDouglas-7764/4815E74C545AF588?sharingId=94FF5E6A39EB51"
                            target="_blank"
-                           rel="noopener noreferrer"
-                           class="accent-color text-xs font-mono mt-3 inline-block hover:underline italic">
+                           rel="noopener noreferrer">
 
                             Verify Microsoft PL-300 Certification ▹
 
@@ -412,321 +724,208 @@
                     </div>
 
                     <!-- TECHNICAL SKILLS -->
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs sm:text-sm">
 
-                        <li class="flex items-center gap-2">
+                    <ul class="skill-list">
 
-                            <iconify-icon icon="simple-icons:powerbi"
-                                          style="color: #F2C811;"
-                                          width="20">
-                            </iconify-icon>
+                        <li>▹ Power BI &amp; DAX</li>
 
-                            Power BI & DAX
+                        <li>▹ SQL Server &amp; PostgreSQL</li>
 
-                        </li>
+                        <li>▹ Python: Pandas, NumPy, scikit-learn</li>
 
-                        <li class="flex items-center gap-2">
+                        <li>▹ Excel &amp; Power Query</li>
 
-                            <iconify-icon icon="simple-icons:microsoftsqlserver"
-                                          style="color: #CC2927;"
-                                          width="20">
-                            </iconify-icon>
+                        <li>▹ Data Modelling &amp; KPI Reporting</li>
 
-                            SQL Server & PostgreSQL
-
-                        </li>
-
-                        <li class="flex items-center gap-2">
-
-                            <iconify-icon icon="simple-icons:python"
-                                          style="color: #3776AB;"
-                                          width="20">
-                            </iconify-icon>
-
-                            Python: Pandas, NumPy, scikit-learn
-
-                        </li>
-
-                        <li class="flex items-center gap-2">
-
-                            <iconify-icon icon="simple-icons:microsoftexcel"
-                                          style="color: #217346;"
-                                          width="20">
-                            </iconify-icon>
-
-                            Excel & Power Query
-
-                        </li>
-
-                        <li class="flex items-center gap-2">
-
-                            <iconify-icon icon="lucide:network"
-                                          style="color: #38bdf8;"
-                                          width="20">
-                            </iconify-icon>
-
-                            Data Modelling & KPI Reporting
-
-                        </li>
-
-                        <li class="flex items-center gap-2">
-
-                            <iconify-icon icon="simple-icons:microsoft"
-                                          style="color: #38bdf8;"
-                                          width="20">
-                            </iconify-icon>
-
-                            Microsoft Fabric & Snowflake
-
-                        </li>
+                        <li>▹ Microsoft Fabric &amp; Snowflake</li>
 
                     </ul>
 
                 </div>
 
-                <!-- PROFILE IMAGE -->
-                <div class="relative group max-w-[280px] mx-auto md:mx-0">
+                <!-- YOUR PROFILE PICTURE -->
 
-                    <div class="absolute inset-0 border-2 border-[#38bdf8] rounded translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-all duration-300"></div>
+                <div>
 
-                    <div class="relative overflow-hidden rounded bg-[#111c3a]">
-
-                        <img src="Mypic.png"
-                             alt="Godswill Douglas"
-                             class="w-full h-auto object-cover transition-all duration-500"
-                             loading="lazy"
-                             decoding="async"
-                             width="560"
-                             height="700">
-
-                    </div>
+                    <img
+                        class="profile"
+                        src="Mypic.png"
+                        alt="Godswill Douglas"
+                        width="560"
+                        height="700"
+                        loading="lazy"
+                        decoding="async">
 
                 </div>
 
             </div>
+
         </section>
 
 
         <!-- TECHNICAL EXPERTISE -->
-        <section id="skills" class="py-16 sm:py-24">
 
-            <h2 class="text-2xl font-bold hero-text flex items-center mb-10 section-header">
+        <section id="skills">
 
-                <span class="accent-color font-mono text-xl mr-2">02.</span>
-
-                Technical Expertise
-
+            <h2 class="section-title">
+                <span class="num">02.</span> Technical Expertise
             </h2>
 
-            <div class="grid md:grid-cols-3 gap-6 lg:gap-8 text-sm">
+            <div class="grid cards">
 
-                <div class="glass-card p-7 sm:p-8">
+                <article class="panel">
 
-                    <div class="text-xs font-mono accent-color mb-2">
+                    <p class="eyebrow">01. Data Preparation</p>
 
-                        01. DATA PREPARATION
-
-                    </div>
-
-                    <h4 class="hero-text font-bold mb-4 text-lg">
-
-                        Reliable Data Foundations
-
-                    </h4>
+                    <h3>Reliable Data Foundations</h3>
 
                     <p>
-
-                        I profile, clean, validate and reshape raw data using
-
-                        <span class="accent-color">Excel and Power Query</span>,
-
-                        resolving inconsistencies before analysis and reporting.
-
+                        I profile, clean, validate and reshape raw data
+                        using Excel and Power Query, resolving
+                        inconsistencies before analysis and reporting.
                     </p>
 
-                </div>
+                </article>
 
 
-                <div class="glass-card p-7 sm:p-8">
+                <article class="panel">
 
-                    <div class="text-xs font-mono accent-color mb-2">
+                    <p class="eyebrow">02. Business Intelligence</p>
 
-                        02. BUSINESS INTELLIGENCE
-
-                    </div>
-
-                    <h4 class="hero-text font-bold mb-4 text-lg">
-
-                        Reporting That Answers Questions
-
-                    </h4>
+                    <h3>Reporting That Answers Questions</h3>
 
                     <p>
-
-                        I build analytical data models, write
-
-                        <span class="accent-color">DAX measures</span>
-
-                        and design interactive Power BI dashboards around meaningful KPIs and stakeholder needs.
-
+                        I build analytical data models, write DAX
+                        measures and design interactive Power BI
+                        dashboards around meaningful KPIs and
+                        stakeholder needs.
                     </p>
 
-                </div>
+                </article>
 
 
-                <div class="glass-card p-7 sm:p-8">
+                <article class="panel">
 
-                    <div class="text-xs font-mono accent-color mb-2">
+                    <p class="eyebrow">03. Analysis &amp; Problem-Solving</p>
 
-                        03. ANALYSIS & PROBLEM-SOLVING
-
-                    </div>
-
-                    <h4 class="hero-text font-bold mb-4 text-lg">
-
-                        From Patterns to Decisions
-
-                    </h4>
+                    <h3>From Patterns to Decisions</h3>
 
                     <p>
-
-                        I use <span class="accent-color">SQL and Python</span>
-                        to explore datasets, investigate trends, validate assumptions and communicate findings with practical recommendations.
-
+                        I use SQL and Python to explore datasets,
+                        investigate trends, validate assumptions and
+                        communicate findings with practical recommendations.
                     </p>
 
-                </div>
+                </article>
 
             </div>
+
         </section>
 
 
         <!-- POWER BI PROJECTS -->
-        <section id="work" class="py-16 sm:py-24">
 
-            <h2 class="text-2xl font-bold hero-text flex items-center mb-5 section-header">
+        <section id="work">
 
-                <span class="accent-color font-mono text-xl mr-2">03.</span>
-
-                Power BI Projects
-
+            <h2 class="section-title">
+                <span class="num">03.</span> Power BI Projects
             </h2>
 
-            <p class="max-w-3xl text-sm sm:text-base leading-relaxed mb-12">
+            <p style="max-width:780px;margin-bottom:42px">
 
-                Selected projects showing how I prepare data, build analytical models, develop dashboards and translate findings into decisions across different business domains.
+                Selected projects showing how I prepare data, build
+                analytical models, develop dashboards and translate
+                findings into decisions across different business domains.
 
             </p>
 
 
-            <!-- TELECOMMUNICATIONS BUSINESS INTELLIGENCE -->
-            <div class="grid lg:grid-cols-12 gap-6 items-center mb-32">
+            <!-- TELECOMMUNICATIONS PROJECT -->
 
-                <div class="lg:col-span-5 z-10">
+            <article class="project">
 
-                    <p class="accent-color font-mono text-xs mb-2">
+                <div class="project-info">
 
-                        Telecommunications Analytics | Excel, Power Query, Power BI, DAX
-
+                    <p class="eyebrow">
+                        Telecommunications Analytics |
+                        Excel, Power Query, Power BI, DAX
                     </p>
 
-                    <h3 class="text-2xl font-bold hero-text mb-4">
-
+                    <h3>
                         Telecommunications Business Intelligence Dashboard
-
                     </h3>
 
-                    <div class="glass-card p-6 mb-4 text-[#a9b8d6] shadow-xl text-sm leading-relaxed">
+                    <div class="panel project-copy">
 
-                        <ul class="space-y-3">
+                        <ul>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Cleaned and reshaped
-
-                                <span class="hero-text font-semibold">
-                                    four raw Excel datasets
-                                </span>
-
-                                covering revenue, network operations, customer tickets and site records in Power Query; standardised date/time formats, regions, categories, statuses, priorities and outage labels.
-
+                                Cleaned and reshaped four raw Excel datasets
+                                covering revenue, network operations,
+                                customer tickets and site records in
+                                Power Query; standardised date/time formats,
+                                regions, categories, statuses, priorities
+                                and outage labels.
                             </li>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Designed a
-
-                                <span class="hero-text font-semibold">
-                                    star-schema data model
-                                </span>
-
-                                with shared Date, Region and Product dimensions; developed DAX measures for revenue, network availability, downtime, outage records, complaint volume, resolution rate and resolution time.
-
+                                Designed a star-schema data model with
+                                shared Date, Region and Product dimensions;
+                                developed DAX measures for revenue,
+                                network availability, downtime, outage
+                                records, complaint volume, resolution rate
+                                and resolution time.
                             </li>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Built a
-
-                                <span class="hero-text font-semibold">
-                                    four-page interactive Power BI report
-                                </span>
-
-                                covering Executive Overview, Revenue Performance, Network Operations and Customer Support. For 1–14 November 2026, the report showed ₦1.63bn revenue, 98.8% availability, 233 outage records and 228 complaints.
-
+                                Built a four-page interactive Power BI
+                                report covering Executive Overview,
+                                Revenue Performance, Network Operations
+                                and Customer Support. For 1–14 November
+                                2026, the report showed ₦1.63bn revenue,
+                                98.8% availability, 233 outage records
+                                and 228 complaints.
                             </li>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Identified Lagos as the top revenue region, Abuja as the highest-downtime region (32 hours), and billing as the largest complaint category (31.58%); translated the findings into operational recommendations.
-
+                                Identified Lagos as the top revenue region,
+                                Abuja as the highest-downtime region
+                                (32 hours), and billing as the largest
+                                complaint category (31.58%); translated
+                                the findings into operational recommendations.
                             </li>
 
                         </ul>
 
                     </div>
 
-                    <!-- TECHNOLOGY TAGS -->
-                    <div class="flex gap-3 flex-wrap text-[10px] font-mono mb-6">
+                    <div class="tags">
 
-                        <span class="tag px-2 py-1 rounded-full">EXCEL</span>
-
-                        <span class="tag px-2 py-1 rounded-full">POWER QUERY</span>
-
-                        <span class="tag px-2 py-1 rounded-full">POWER BI</span>
-
-                        <span class="tag px-2 py-1 rounded-full">DAX</span>
-
-                        <span class="tag px-2 py-1 rounded-full">STAR SCHEMA</span>
+                        <span class="tag">EXCEL</span>
+                        <span class="tag">POWER QUERY</span>
+                        <span class="tag">POWER BI</span>
+                        <span class="tag">DAX</span>
+                        <span class="tag">STAR SCHEMA</span>
 
                     </div>
 
-                    <!-- PROJECT LINKS -->
-                    <div class="flex flex-wrap gap-3">
+                    <div class="actions">
 
-                        <a href="https://app.powerbi.com/view?r=eyJrIjoiNGMzZmQ0OTEtMDY4My00NjBiLTljYTMtNzQzMmNjOGRlYTg5IiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9"
+                        <a class="button primary"
+                           href="https://app.powerbi.com/view?r=eyJrIjoiNGMzZmQ0OTEtMDY4My00NjBiLTljYTMtNzQzMmNjOGRlYTg5IiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9"
                            target="_blank"
-                           rel="noopener noreferrer"
-                           class="bg-[#38bdf8] text-[#0a1128] px-5 py-2 rounded text-xs font-bold hover:bg-[#7dd3fc] transition-all inline-flex items-center gap-2">
+                           rel="noopener noreferrer">
 
-                            Open Dashboard
-
-                            <span class="material-symbols-outlined text-sm">open_in_new</span>
+                            Open Dashboard ↗
 
                         </a>
 
-                        <a href="https://medium.com/@godswilldouglas117/from-messy-excel-to-a-story-managers-can-act-on-45f327e13635"
+                        <a class="button secondary"
+                           href="https://medium.com/@godswilldouglas117/from-messy-excel-to-a-story-managers-can-act-on-45f327e13635"
                            target="_blank"
-                           rel="noopener noreferrer"
-                           class="border border-[#38bdf8] accent-color px-5 py-2 rounded text-xs font-bold hover:bg-[#38bdf8]/10 transition-all inline-flex items-center gap-2">
+                           rel="noopener noreferrer">
 
-                            View Case Study
-
-                            <span class="material-symbols-outlined text-sm">open_in_new</span>
+                            View Case Study ↗
 
                         </a>
 
@@ -735,280 +934,276 @@
                 </div>
 
 
-                <!-- LIVE POWER BI EMBED -->
-                <div class="lg:col-span-7 embed-frame rounded-xl overflow-hidden shadow-2xl border border-[#22335e]">
+                <!-- LAZY-LOADED TELECOM DASHBOARD -->
 
-                    <iframe
-                        title="Telecommunications Business Intelligence Dashboard"
-                        src="https://app.powerbi.com/view?r=eyJrIjoiNGMzZmQ0OTEtMDY4My00NjBiLTljYTMtNzQzMmNjOGRlYTg5IiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9"
-                        loading="lazy"
-                        allowfullscreen="true"
-                        referrerpolicy="strict-origin-when-cross-origin">
-                    </iframe>
+                <div class="project-visual">
+
+                    <div class="embed-box"
+                         data-dashboard="https://app.powerbi.com/view?r=eyJrIjoiNGMzZmQ0OTEtMDY4My00NjBiLTljYTMtNzQzMmNjOGRlYTg5IiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9">
+
+                        <div>
+
+                            <h4>Telecommunications Dashboard</h4>
+
+                            <p>
+                                Load the interactive Power BI report
+                                only when you want to view it.
+                            </p>
+
+                            <button class="button primary load-dashboard"
+                                    type="button">
+
+                                Load Interactive Dashboard
+
+                            </button>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-            </div>
+            </article>
 
 
-            <!-- RIVERS STATE HIV CARE CASCADE -->
-            <div class="grid lg:grid-cols-12 gap-6 items-center mb-32">
+            <!-- HIV CARE CASCADE PROJECT -->
 
-                <div class="lg:col-span-5 z-10">
+            <article class="project">
 
-                    <p class="accent-color font-mono text-xs mb-2">
+                <div class="project-info">
 
+                    <p class="eyebrow">
                         Public Health Analytics
-
                     </p>
 
-                    <h3 class="text-2xl font-bold hero-text mb-4">
-
-                        Rivers State HIV Care Cascade &amp; Treatment Outcomes Dashboard
-
+                    <h3>
+                        Rivers State HIV Care Cascade &amp;
+                        Treatment Outcomes Dashboard
                     </h3>
 
-                    <div class="glass-card p-6 mb-4 text-[#a9b8d6] shadow-xl text-sm leading-relaxed">
+                    <div class="panel project-copy">
 
-                        <ul class="space-y-3">
+                        <ul>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Built a dashboard tracking the
-
-                                <span class="hero-text font-semibold">
-                                    HIV care cascade
-                                </span>
-
-                                (tested, tested positive, treatment start, viral suppression) for Rivers State, Nigeria, using 2016–2025 PEPFAR MER data (3,648 records, 8.8M+ people tested).
-
+                                Built a dashboard tracking the HIV care
+                                cascade (tested, tested positive,
+                                treatment start, viral suppression)
+                                for Rivers State, Nigeria, using
+                                2016–2025 PEPFAR MER data
+                                (3,648 records, 8.8M+ people tested).
                             </li>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Cleaned the data and caught a real error: age bands such as "10-14" that Excel had auto-converted into calendar dates, which I
-
-                                <span class="hero-text font-semibold">
-                                    reconstructed from the corrupted values
-                                </span>;
-
-                                filtered age visuals to non-overlapping age bands to avoid double-counting.
-
+                                Cleaned the data and caught a real error:
+                                age bands such as "10-14" that Excel had
+                                auto-converted into calendar dates, which
+                                I reconstructed from the corrupted values;
+                                filtered age visuals to non-overlapping
+                                age bands to avoid double-counting.
                             </li>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Found that
-
-                                <span class="hero-text font-semibold">
-                                    viral suppression rose from about 72% (2017) to about 96%
-                                </span>
-
-                                while children aged 1–14 consistently suppressed worse than adults; documented data limitations and small-sample cautions on the dashboard.
-
+                                Found that viral suppression rose from
+                                about 72% (2017) to about 96% while
+                                children aged 1–14 consistently suppressed
+                                worse than adults; documented data
+                                limitations and small-sample cautions
+                                on the dashboard.
                             </li>
 
                         </ul>
 
                     </div>
 
-                    <div class="flex gap-3 flex-wrap text-[10px] font-mono mb-6">
+                    <div class="tags">
 
-                        <span class="tag px-2 py-1 rounded-full">POWER BI</span>
+                        <span class="tag">POWER BI</span>
+                        <span class="tag">PEPFAR MER DATA</span>
+                        <span class="tag">DATA CLEANING</span>
 
-                        <span class="tag px-2 py-1 rounded-full">PEPFAR MER DATA</span>
+                    </div>
 
-                        <span class="tag px-2 py-1 rounded-full">DATA CLEANING</span>
+                    <a class="button primary"
+                       href="https://app.powerbi.com/view?r=eyJrIjoiN2VkNGZjOGUtN2Q5Ni00ZTNkLTlhZTgtMzdhZGY4NDI5YjUzIiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Open Dashboard ↗
+
+                    </a>
+
+                </div>
+
+
+                <!-- LAZY-LOADED HIV DASHBOARD -->
+
+                <div class="project-visual">
+
+                    <div class="embed-box"
+                         data-dashboard="https://app.powerbi.com/view?r=eyJrIjoiN2VkNGZjOGUtN2Q5Ni00ZTNkLTlhZTgtMzdhZGY4NDI5YjUzIiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9">
+
+                        <div>
+
+                            <h4>Rivers State HIV Care Cascade</h4>
+
+                            <p>
+                                Load the interactive Power BI report
+                                only when you want to view it.
+                            </p>
+
+                            <button class="button primary load-dashboard"
+                                    type="button">
+
+                                Load Interactive Dashboard
+
+                            </button>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-                <div class="lg:col-span-7 rounded overflow-hidden shadow-2xl border border-[#22335e]">
-
-                    <iframe
-                        title="Rivers_State_HIV_Care_Cascade_Analysis"
-                        src="https://app.powerbi.com/view?r=eyJrIjoiN2VkNGZjOGUtN2Q5Ni00ZTNkLTlhZTgtMzdhZGY4NDI5YjUzIiwidCI6ImVmNDcyYTAzLWQ0ZmQtNDBiMi1hOTBjLTUxMGU3NDg1ZDlmNCJ9"
-                        class="w-full h-[280px] sm:h-[360px] lg:h-[450px]"
-                        frameborder="0"
-                        allowfullscreen="true"
-                        loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin">
-                    </iframe>
-
-                </div>
-
-            </div>
+            </article>
 
 
-            <!-- SPELLA HUB MASTER INTELLIGENCE DASHBOARD -->
-            <div class="grid lg:grid-cols-12 gap-6 items-center mb-32">
+            <!-- SPELLA HUB PROJECT -->
 
-                <div class="lg:col-span-5 z-10">
+            <article class="project">
 
-                    <p class="accent-color font-mono text-xs mb-2">
+                <div class="project-info">
 
-                        EdTech & Automated BI Pipeline | May 2026 – July 2026
-
+                    <p class="eyebrow">
+                        EdTech &amp; Automated BI Pipeline |
+                        May 2026 – July 2026
                     </p>
 
-                    <h3 class="text-2xl font-bold hero-text mb-4">
-
+                    <h3>
                         Spella Hub Master Intelligence Dashboard (MID)
-
                     </h3>
 
-                    <div class="glass-card p-6 mb-4 text-[#a9b8d6] shadow-xl text-sm leading-relaxed">
+                    <div class="panel project-copy">
 
-                        <ul class="space-y-3">
+                        <ul>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Designed and built an
-
-                                <span class="hero-text font-semibold">
-                                    end-to-end automated BI pipeline
-                                </span>
-
-                                (Google Forms → Apps Script → Supabase/PostgreSQL → Power BI) to eliminate manual record-keeping for student registration, attendance, and payment tracking.
-
+                                Designed and built an end-to-end automated
+                                BI pipeline (Google Forms → Apps Script →
+                                Supabase/PostgreSQL → Power BI) to
+                                eliminate manual record-keeping for
+                                student registration, attendance,
+                                and payment tracking.
                             </li>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Architected a
-
-                                <span class="hero-text font-semibold">
-                                    normalized 5-table Supabase schema
-                                </span>
-
-                                with custom ID validation, Row-Level Security policies, and auto-updating triggers, and built a Google Apps Script REST API integration to automate data ingestion end-to-end.
-
+                                Architected a normalized 5-table
+                                Supabase schema with custom ID validation,
+                                Row-Level Security policies, and
+                                auto-updating triggers, and built a
+                                Google Apps Script REST API integration
+                                to automate data ingestion end-to-end.
                             </li>
 
                             <li>
-                                <span class="accent-color mr-1">▹</span>
-
-                                Delivered an executive-level Power BI dashboard with
-
-                                <span class="hero-text font-semibold">
-                                    live KPI cards, DAX-driven dropout-risk alerts, and revenue anomaly detection
-                                </span>,
-
-                                replacing a fully manual reporting process with a live, self-updating command center.
-
+                                Delivered an executive-level Power BI
+                                dashboard with live KPI cards,
+                                DAX-driven dropout-risk alerts, and
+                                revenue anomaly detection, replacing
+                                a fully manual reporting process with
+                                a live, self-updating command center.
                             </li>
 
                         </ul>
 
                     </div>
 
-                    <div class="flex gap-3 flex-wrap text-[10px] font-mono mb-6">
+                    <div class="tags">
 
-                        <span class="tag px-2 py-1 rounded-full">POWER BI</span>
-
-                        <span class="tag px-2 py-1 rounded-full">POSTGRESQL</span>
-
-                        <span class="tag px-2 py-1 rounded-full">SUPABASE</span>
-
-                        <span class="tag px-2 py-1 rounded-full">GOOGLE APPS SCRIPT</span>
-
-                        <span class="tag px-2 py-1 rounded-full">AUTOMATION</span>
+                        <span class="tag">POWER BI</span>
+                        <span class="tag">POSTGRESQL</span>
+                        <span class="tag">SUPABASE</span>
+                        <span class="tag">GOOGLE APPS SCRIPT</span>
+                        <span class="tag">AUTOMATION</span>
 
                     </div>
 
                 </div>
 
-                <div class="lg:col-span-7 rounded overflow-hidden shadow-2xl border border-[#22335e]">
 
-                    <img src="myupdated_dashboard.png"
-                         alt="Spella Hub Master Intelligence Dashboard - Executive Command Center"
-                         class="w-full h-auto object-cover"
-                         loading="lazy"
-                         decoding="async">
+                <!-- YOUR SPELLA DASHBOARD IMAGE -->
+
+                <div class="project-visual">
+
+                    <img
+                        class="project-image"
+                        src="myupdated_dashboard.png"
+                        alt="Spella Hub Master Intelligence Dashboard executive command center"
+                        loading="lazy"
+                        decoding="async">
 
                 </div>
 
-            </div>
+            </article>
 
+        </section>
 
-           
-
-            
 
         <!-- SQL PROJECTS -->
-        <section id="sql" class="py-16 sm:py-24">
 
-            <h2 class="text-2xl font-bold hero-text flex items-center mb-12 section-header">
+        <section id="sql">
 
-                <span class="accent-color font-mono text-xl mr-2">04.</span>
-
-                SQL Projects
-
+            <h2 class="section-title">
+                <span class="num">04.</span> SQL Projects
             </h2>
 
+            <article class="project">
 
-            <!-- FINTECH TRANSACTION ANALYTICS -->
-            <div class="grid lg:grid-cols-12 gap-6 items-center mb-8">
+                <div class="project-info">
 
-                <div class="lg:col-span-5 z-10">
-
-                    <p class="accent-color font-mono text-xs mb-2">
-
+                    <p class="eyebrow">
                         Fintech &amp; Payments Analytics | SQL Server
-
                     </p>
 
-                    <h3 class="text-2xl font-bold hero-text mb-4">
-
+                    <h3>
                         Fintech Transaction Analytics (SQL Server)
-
                     </h3>
 
-                    <div class="glass-card p-6 mb-4 text-[#a9b8d6] shadow-xl text-sm leading-relaxed">
+                    <div class="panel project-copy">
 
-                        Analysed 500,000 transactions on a synthetic digital wallet modelled on Nigerian fintechs. Found a switch outage, a bot-like transfer burst and a USSD reliability problem, using window functions, cohort analysis and index tuning.
-
-                    </div>
-
-                    <div class="flex gap-3 flex-wrap text-[10px] font-mono mb-6">
-
-                        <span class="tag px-2 py-1 rounded-full">T-SQL</span>
-
-                        <span class="tag px-2 py-1 rounded-full">SQL SERVER</span>
-
-                        <span class="tag px-2 py-1 rounded-full">WINDOW FUNCTIONS</span>
-
-                        <span class="tag px-2 py-1 rounded-full">FRAUD DETECTION</span>
+                        Analysed 500,000 transactions on a synthetic
+                        digital wallet modelled on Nigerian fintechs.
+                        Found a switch outage, a bot-like transfer burst
+                        and a USSD reliability problem, using window
+                        functions, cohort analysis and index tuning.
 
                     </div>
 
-                    <div class="flex gap-4 flex-wrap items-center">
+                    <div class="tags">
 
-                        <a href="https://github.com/Godswill-07/fintech-transaction-analytics-sql"
+                        <span class="tag">T-SQL</span>
+                        <span class="tag">SQL SERVER</span>
+                        <span class="tag">WINDOW FUNCTIONS</span>
+                        <span class="tag">FRAUD DETECTION</span>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <a class="button secondary"
+                           href="https://github.com/Godswill-07/fintech-transaction-analytics-sql"
                            target="_blank"
-                           rel="noopener"
-                           class="border border-[#38bdf8] accent-color px-6 py-2 rounded text-xs font-bold hover:bg-[#38bdf8]/10 transition-all inline-flex items-center gap-2">
+                           rel="noopener noreferrer">
 
-                            View on GitHub
-
-                            <iconify-icon icon="simple-icons:github"></iconify-icon>
+                            View on GitHub ↗
 
                         </a>
 
                         <a href="https://github.com/Godswill-07/fintech-transaction-analytics-sql#findings"
                            target="_blank"
-                           rel="noopener"
-                           class="accent-color text-xs font-bold hover:underline inline-flex items-center gap-2">
+                           rel="noopener noreferrer">
 
-                            Read the findings
-
-                            <span class="material-symbols-outlined text-sm">open_in_new</span>
+                            Read the findings ↗
 
                         </a>
 
@@ -1016,207 +1211,181 @@
 
                 </div>
 
+
                 <!-- ER DIAGRAM -->
-                <div class="lg:col-span-7 rounded-2xl overflow-hidden shadow-2xl border border-[#22335e] bg-[#111c3a] p-4">
 
-                    <p class="font-mono text-[10px] uppercase tracking-widest text-[#7b8db3] mb-3">
+                <div class="project-visual panel">
 
-                        Entity relationship diagram
-
+                    <p class="eyebrow">
+                        Entity Relationship Diagram
                     </p>
 
-                    <img src="https://raw.githubusercontent.com/Godswill-07/fintech-transaction-analytics-sql/main/imageserd.png"
-                         alt="Entity relationship diagram for the Fintech Transaction Analytics database: customers, merchants and transactions"
-                         class="w-full h-auto object-contain rounded bg-white/95"
-                         loading="lazy">
+                    <img
+                        class="project-image"
+                        src="https://raw.githubusercontent.com/Godswill-07/fintech-transaction-analytics-sql/main/imageserd.png"
+                        alt="Entity relationship diagram for the Fintech Transaction Analytics database"
+                        loading="lazy"
+                        decoding="async">
 
                 </div>
 
-            </div>
+            </article>
 
         </section>
 
 
         <!-- PROFESSIONAL EXPERIENCE -->
-        <section id="experience" class="py-16 sm:py-24">
 
-            <h2 class="text-2xl font-bold hero-text flex items-center mb-10 section-header">
+        <section id="experience">
 
-                <span class="accent-color font-mono text-xl mr-2">05.</span>
-
-                Professional Experience
-
+            <h2 class="section-title">
+                <span class="num">05.</span> Professional Experience
             </h2>
 
-            <div class="space-y-12 max-w-3xl">
+            <div class="experience-list">
 
 
                 <!-- DOUGLAS DATA EXPRESS -->
-                <div class="relative pl-8 border-l-2 border-[#22335e]">
 
-                    <h4 class="text-xl font-bold hero-text">
+                <article class="job">
 
+                    <h3>
                         Founder &amp; Lead Data Analytics Instructor |
-
-                        <span class="accent-color">
+                        <span style="color:var(--blue)">
                             Douglas Data Express (DDE)
                         </span>
+                    </h3>
 
-                    </h4>
-
-                    <p class="font-mono text-sm mb-4 italic">
-
-                        2026 – Present
-
+                    <p class="mono small">
+                        <i>2026 – Present</i>
                     </p>
 
-                    <ul class="space-y-2 text-sm">
+                    <ul>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Deliver practical Power BI and data analytics training to 7+ learners through hands-on exercises and projects.
+                            Deliver practical Power BI and data analytics
+                            training to 7+ learners through hands-on
+                            exercises and projects.
                         </li>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Support learners in developing their own data training bootcamps and pursuing paid internship opportunities.
+                            Support learners in developing their own
+                            data training bootcamps and pursuing
+                            paid internship opportunities.
                         </li>
 
                     </ul>
 
-                </div>
+                </article>
 
 
                 <!-- SPELLA HUB -->
-                <div class="relative pl-8 border-l-2 border-[#22335e]">
 
-                    <h4 class="text-xl font-bold hero-text">
+                <article class="job">
 
+                    <h3>
                         Power BI Developer &amp; Data Science Instructor |
-
-                        <span class="accent-color">
+                        <span style="color:var(--blue)">
                             Spella Hub
                         </span>
+                    </h3>
 
-                    </h4>
-
-                    <p class="font-mono text-sm mb-1 text-[#7b8db3]">
-
+                    <p class="mono small muted">
                         Abakaliki, Ebonyi State, Nigeria
-
                     </p>
 
-                    <p class="font-mono text-sm mb-4 italic">
-
-                        April 2026 – September 2026
-
+                    <p class="mono small">
+                        <i>April 2026 – September 2026</i>
                     </p>
 
-                    <ul class="space-y-2 text-sm">
+                    <ul>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Designed data pipelines and automated reporting roadmaps for internal executive dashboards.
+                            Designed data pipelines and automated
+                            reporting roadmaps for internal
+                            executive dashboards.
                         </li>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Improved internal administrative reporting by
-
-                            <span class="accent-color font-semibold">25%</span>
-
-                            by delivering faster reports and eliminating manual reporting.
+                            Improved internal administrative reporting
+                            by <strong style="color:var(--blue)">25%</strong>
+                            by delivering faster reports and
+                            eliminating manual reporting.
                         </li>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Delivered a structured curriculum in data analysis, data visualisation and machine learning principles to emerging data professionals.
+                            Delivered a structured curriculum in data
+                            analysis, data visualisation and machine
+                            learning principles to emerging data professionals.
                         </li>
 
                     </ul>
 
-                </div>
+                </article>
 
 
                 <!-- DOSREAL HOTEL -->
-                <div class="relative pl-8 border-l-2 border-[#22335e]">
 
-                    <h4 class="text-xl font-bold hero-text">
+                <article class="job">
 
+                    <h3>
                         Freelance Data Analyst |
-
-                        <span class="accent-color">
+                        <span style="color:var(--blue)">
                             Dosreal Hotel
                         </span>
+                    </h3>
 
-                    </h4>
-
-                    <p class="font-mono text-sm mb-4 italic">
-
-                        Aug 2024 – Present
-
+                    <p class="mono small">
+                        <i>Aug 2024 – Present</i>
                     </p>
 
-                    <ul class="space-y-2 text-sm">
+                    <ul>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Identified 12% revenue growth opportunity via pricing optimization.
+                            Identified 12% revenue growth opportunity
+                            via pricing optimization.
                         </li>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Automated reporting processes, reducing latency and manual effort by 40%.
+                            Automated reporting processes, reducing
+                            latency and manual effort by 40%.
                         </li>
 
                     </ul>
 
-                </div>
+                </article>
 
 
-                <!-- SAIPEM CONTRACTING -->
-                <div class="relative pl-8 border-l-2 border-[#22335e]">
+                <!-- SAIPEM -->
 
-                    <h4 class="text-xl font-bold hero-text">
+                <article class="job">
 
+                    <h3>
                         Industrial Trainee |
-
-                        <span class="accent-color">
+                        <span style="color:var(--blue)">
                             Saipem Contracting Limited
                         </span>
+                    </h3>
 
-                    </h4>
-
-                    <p class="font-mono text-sm mb-4 italic">
-
-                        April 2024 – September 2024
-
+                    <p class="mono small">
+                        <i>April 2024 – September 2024</i>
                     </p>
 
-                    <ul class="space-y-2 text-sm">
+                    <ul>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Interpreted complex AutoCAD diagrams for industrial power systems.
+                            Interpreted complex AutoCAD diagrams
+                            for industrial power systems.
                         </li>
 
                         <li>
-                            <span class="accent-color mr-2">▹</span>
-
-                            Tested integrated safety systems for high-reliability industrial starters.
+                            Tested integrated safety systems for
+                            high-reliability industrial starters.
                         </li>
 
                     </ul>
 
-                </div>
+                </article>
 
             </div>
 
@@ -1224,42 +1393,38 @@
 
 
         <!-- RESEARCH -->
-        <section id="publications" class="py-16 sm:py-24">
 
-            <h2 class="text-2xl font-bold hero-text flex items-center mb-10 section-header">
+        <section id="publications">
 
-                <span class="accent-color font-mono text-xl mr-2">06.</span>
-
-                Research
-
+            <h2 class="section-title">
+                <span class="num">06.</span> Research
             </h2>
 
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid cards"
+                 style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
 
-                <div class="glass-card p-8 border-l-4 border-[#38bdf8]">
+                <article class="panel">
 
-                    <p class="hero-text mb-4 text-sm font-bold uppercase">
-
+                    <h3>
                         IoT-Based Thermal Monitoring System
+                    </h3>
 
+                    <p class="small">
+                        <i>
+                            Published: Engineering Headway Journal (2026)
+                        </i>
                     </p>
 
-                    <p class="text-xs mb-4 italic tracking-wide">
-
-                        Published: Engineering Headway Journal (2026)
-
-                    </p>
-
-                    <a href="https://shorturl.at/u8wv7"
+                    <a class="button secondary"
+                       href="https://shorturl.at/u8wv7"
                        target="_blank"
-                       rel="noopener noreferrer"
-                       class="accent-color border border-[#38bdf8] px-4 py-2 rounded text-[10px] uppercase font-bold hover:bg-[#38bdf8]/10 transition-all">
+                       rel="noopener noreferrer">
 
-                        View Paper
+                        View Paper ↗
 
                     </a>
 
-                </div>
+                </article>
 
             </div>
 
@@ -1269,87 +1434,129 @@
 
 
     <!-- FOOTER -->
-    <footer class="text-center py-14 sm:py-20 font-mono text-[10px] text-[#5f7099] border-t border-[#22335e]">
+
+    <footer class="footer">
 
         <p>
             Built by Godswill Ndukachukwu Douglas | 2026
         </p>
 
-        <p class="mt-2 tracking-widest uppercase">
-
+        <p class="mono">
             Data Analyst | Power BI Developer | SQL
-
         </p>
 
     </footer>
 
+</div>
 
-    <!-- MOBILE NAVIGATION SCRIPT -->
-    <script>
 
-        (() => {
+<!-- MOBILE NAVIGATION AND DASHBOARD LOADING -->
 
-            const menuButton = document.getElementById('mobile-menu-button');
-            const menu = document.getElementById('mobile-menu');
-            const menuIcon = document.getElementById('mobile-menu-icon');
+<script>
 
-            if (!menuButton || !menu || !menuIcon) return;
+(function () {
 
-            const closeMenu = () => {
+    const button = document.getElementById('menuButton');
+    const nav = document.getElementById('mobileNav');
 
-                menu.classList.add('hidden');
+    if (button && nav) {
 
-                menuButton.setAttribute('aria-expanded', 'false');
+        function closeMenu() {
 
-                menuButton.setAttribute('aria-label', 'Open navigation menu');
+            nav.classList.remove('open');
 
-                menuIcon.setAttribute('icon', 'solar:hamburger-menu-linear');
+            button.setAttribute('aria-expanded', 'false');
 
-            };
+            button.setAttribute(
+                'aria-label',
+                'Open navigation menu'
+            );
 
-            menuButton.addEventListener('click', () => {
+            button.textContent = '☰';
 
-                const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        }
 
-                if (isOpen) {
+        button.addEventListener('click', function () {
 
-                    closeMenu();
+            const open = nav.classList.toggle('open');
 
-                } else {
+            button.setAttribute(
+                'aria-expanded',
+                String(open)
+            );
 
-                    menu.classList.remove('hidden');
+            button.setAttribute(
+                'aria-label',
+                open
+                    ? 'Close navigation menu'
+                    : 'Open navigation menu'
+            );
 
-                    menuButton.setAttribute('aria-expanded', 'true');
+            button.textContent = open ? '×' : '☰';
 
-                    menuButton.setAttribute('aria-label', 'Close navigation menu');
+        });
 
-                    menuIcon.setAttribute('icon', 'solar:close-circle-linear');
+        nav.querySelectorAll('a').forEach(function (link) {
 
-                }
+            link.addEventListener('click', closeMenu);
 
-            });
+        });
 
-            menu.querySelectorAll('a').forEach((link) => {
+        document.addEventListener('keydown', function (event) {
 
-                link.addEventListener('click', closeMenu);
+            if (event.key === 'Escape') {
+                closeMenu();
+            }
 
-            });
+        });
 
-            document.addEventListener('keydown', (event) => {
+        window.addEventListener('resize', function () {
 
-                if (event.key === 'Escape') closeMenu();
+            if (window.innerWidth > 850) {
+                closeMenu();
+            }
 
-            });
+        });
 
-            window.addEventListener('resize', () => {
+    }
 
-                if (window.innerWidth >= 1024) closeMenu();
 
-            });
+    /* LOAD POWER BI ONLY WHEN VISITOR CLICKS */
 
-        })();
+    document.querySelectorAll('.load-dashboard').forEach(function (button) {
 
-    </script>
+        button.addEventListener('click', function () {
+
+            const box = button.closest('.embed-box');
+
+            const url = box && box.getAttribute('data-dashboard');
+
+            if (!box || !url) return;
+
+            const frame = document.createElement('iframe');
+
+            frame.src = url;
+
+            frame.title = 'Interactive Power BI dashboard';
+
+            frame.loading = 'lazy';
+
+            frame.allowFullscreen = true;
+
+            frame.referrerPolicy =
+                'strict-origin-when-cross-origin';
+
+            box.classList.add('loaded');
+
+            box.replaceChildren(frame);
+
+        });
+
+    });
+
+})();
+
+</script>
 
 </body>
 </html>
